@@ -4,33 +4,103 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>JM Viagens - Página Principal</title>
+    <style>
+        /* Garante que paddings não estourem a largura da tela */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Container principal: ocupa 100% no celular, mas trava em 900px no PC */
+        .container {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 15px;
+        }
+
+        /* Cabeçalho com Flexbox */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 15px;
+            gap: 15px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #0056b3;
+            margin: 0 5px;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* Faz todas as imagens se adaptarem à largura da tela */
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .banner {
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 1px solid #ddd;
+        }
+
+        /* Media Query: ajustes para telas menores (celulares) */
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column; /* Empilha o logo em cima do menu */
+                text-align: center;
+            }
+
+            nav {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 8px;
+            }
+        }
+    </style>
 </head>
 <body>
-    <table border="0" width="900" align="center">
-        <tr> 
-            <td>
-                <img src="imagens/logo.png"/>
-            </td>
-            <td align="right">
+    <div class="container">
+        <header>
+            <img src="imagens/logo.png" alt="Logo JM Viagens">
+            <nav>
                 <a href="index.html">Home</a> |
                 <a href="quem-somos.html">Quem Somos</a> |
                 <a href="contato.html">Contato</a>
-            </td>
-        </tr>
-        <tr>
-            <td colspan="2"><img src="imagens/principal.png"></td>
-        </tr>
+            </nav>
+        </header>
 
-        <tr>
-            <td colspan="2">
-                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras ultrices mollis ipsum, at efficitur ipsum feugiat scelerisque. Proin aliquet placerat odio, eu pharetra justo tempor in. Sed consectetur auctor risus, non laoreet augue porta ut. Mauris eget risus posuere magna pharetra vehicula. Cras interdum ac ante in blandit. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Nullam eu sem massa. Interdum et malesuada fames ac ante ipsum primis in faucibus. Mauris pulvinar elit quam, sed congue felis aliquam semper. Suspendisse lacinia dictum dolor non posuere. Duis id feugiat orci. Nullam placerat risus neque, ut facilisis arcu molestie sed. Donec sit amet risus sit amet mi gravida blandit. Praesent porttitor ut risus eu lobortis. Maecenas nec sollicitudin purus, vel ultricies felis. Maecenas ultrices sit amet neque sit amet accumsan.</p>
-                <p>Phasellus magna nibh, iaculis sed tempus nec, porttitor in augue. Maecenas felis nisl, viverra a scelerisque fermentum, semper a massa. Sed vel enim vulputate, tempor ex non, lobortis ipsum. Suspendisse venenatis fringilla pulvinar. Suspendisse ullamcorper tincidunt ligula quis imperdiet. Nulla posuere pretium blandit. Nunc sit amet ultrices leo, et rutrum dolor. Sed sodales porta bibendum. Mauris sollicitudin mauris eu lectus vulputate lobortis. Aenean eu interdum lorem, sit amet elementum sapien. Donec a viverra arcu. Quisque erat neque, condimentum sed pharetra eget, volutpat sit amet ex. Quisque id ligula feugiat, interdum dolor eget, gravida mauris. In hac habitasse platea dictumst.</p>
-            </td>
-        </tr>
+        <main>
+            <img src="imagens/principal.png" alt="Imagem Principal" class="banner">
 
-        <tr>
-            <td colspan="2" align="center"><h5>Todos os direitos reservados</h5></td>
-        </tr>
-    </table>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras ultrices mollis ipsum, at efficitur ipsum feugiat scelerisque. Proin aliquet placerat odio, eu pharetra justo tempor in. Sed consectetur auctor risus, non laoreet augue porta ut. Mauris eget risus posuere magna pharetra vehicula. Cras interdum ac ante in blandit. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Nullam eu sem massa. Interdum et malesuada fames ac ante ipsum primis in faucibus. Mauris pulvinar elit quam, sed congue felis aliquam semper. Suspendisse lacinia dictum dolor non posuere. Duis id feugiat orci. Nullam placerat risus neque, ut facilisis arcu molestie sed. Donec sit amet risus sit amet mi gravida blandit. Praesent porttitor ut risus eu lobortis. Maecenas nec sollicitudin purus, vel ultricies felis. Maecenas ultrices sit amet neque sit amet accumsan.</p>
+            
+            <p>Phasellus magna nibh, iaculis sed tempus nec, porttitor in augue. Maecenas felis nisl, viverra a scelerisque fermentum, semper a massa. Sed vel enim vulputate, tempor ex non, lobortis ipsum. Suspendisse venenatis fringilla pulvinar. Suspendisse ullamcorper tincidunt ligula quis imperdiet. Nulla posuere pretium blandit. Nunc sit amet ultrices leo, et rutrum dolor. Sed sodales porta bibendum. Mauris sollicitudin mauris eu lectus vulputate lobortis. Aenean eu interdum lorem, sit amet elementum sapien. Donec a viverra arcu. Quisque erat neque, condimentum sed pharetra eget, volutpat sit amet ex. Quisque id ligula feugiat, interdum dolor eget, gravida mauris. In hac habitasse platea dictumst.</p>
+        </main>
+
+        <footer>
+            <h5>Todos os direitos reservados</h5>
+        </footer>
+    </div>
 </body>
 </html>
