@@ -52,7 +52,7 @@
             border-radius: 5px;
             display: block;
             margin-bottom: 12px;
-            cursor: zoom-in; /* Indica ao usuário que a imagem pode ser ampliada */
+            cursor: zoom-in;
         }
 
         .imagem p {
@@ -76,10 +76,10 @@
 
         /* --- Estilos do Lightbox --- */
         .lightbox {
-            display: none; /* Começa escondido */
+            display: none;
             position: fixed;
-            inset: 0; /* Ocupa toda a tela */
-            background-color: rgba(0, 0, 0, 0.85);
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.88);
             z-index: 1000;
             justify-content: center;
             align-items: center;
@@ -91,10 +91,11 @@
         }
 
         .lightbox img {
-            max-width: 90%;
+            max-width: 85%;
             max-height: 85vh;
             border-radius: 8px;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            user-select: none;
         }
 
         .fechar {
@@ -111,6 +112,43 @@
 
         .fechar:hover {
             color: #ccc;
+        }
+
+        /* Botões de navegação (Anterior e Próximo) */
+        .nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(255, 255, 255, 0.15);
+            color: #fff;
+            border: none;
+            font-size: 2rem;
+            padding: 12px 18px;
+            cursor: pointer;
+            border-radius: 6px;
+            user-select: none;
+            transition: background-color 0.2s ease;
+        }
+
+        .nav-btn:hover {
+            background-color: rgba(255, 255, 255, 0.35);
+        }
+
+        .anterior {
+            left: 20px;
+        }
+
+        .proximo {
+            right: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .nav-btn {
+                font-size: 1.5rem;
+                padding: 8px 12px;
+            }
+            .anterior { left: 10px; }
+            .proximo { right: 10px; }
         }
     </style>
 </head>
@@ -158,41 +196,59 @@
 
     <!-- Estrutura do Lightbox -->
     <div class="lightbox" id="lightbox">
-        <span class="fechar" id="fechar">&times;</span>
+        <span class="fechar" id="fechar" aria-label="Fechar">&times;</span>
+        <button class="nav-btn anterior" id="anterior" aria-label="Imagem anterior">&#10094;</button>
         <img src="" alt="Imagem ampliada" id="lightbox-img">
+        <button class="nav-btn proximo" id="proximo" aria-label="Próxima imagem">&#10095;</button>
     </div>
 
     <script>
         const lightbox = document.getElementById('lightbox');
         const lightboxImg = document.getElementById('lightbox-img');
         const btnFechar = document.getElementById('fechar');
-        const imagens = document.querySelectorAll('.galeria .imagem img');
+        const btnAnterior = document.getElementById('anterior');
+        const btnProximo = document.getElementById('proximo');
+        const imagens = Array.from(document.querySelectorAll('.galeria .imagem img'));
 
-        // Abre o lightbox ao clicar em qualquer imagem da galeria
-        imagens.forEach(img => {
+        let indiceAtual = 0;
+
+        function mostrarImagem(indice) {
+            // Faz o loop infinito (da última volta para a primeira e vice-versa)
+            indiceAtual = (indice + imagens.length) % imagens.length;
+            lightboxImg.src = imagens[indiceAtual].src;
+            lightboxImg.alt = imagens[indiceAtual].alt;
+        }
+
+        // Abre o lightbox na imagem clicada
+        imagens.forEach((img, index) => {
             img.addEventListener('click', () => {
-                lightboxImg.src = img.src;
-                lightboxImg.alt = img.alt;
+                mostrarImagem(index);
                 lightbox.classList.add('ativo');
             });
         });
 
-        // Fecha ao clicar no X
-        btnFechar.addEventListener('click', () => {
-            lightbox.classList.remove('ativo');
-        });
+        // Navegação pelos botões
+        btnAnterior.addEventListener('click', () => mostrarImagem(indiceAtual - 1));
+        btnProximo.addEventListener('click', () => mostrarImagem(indiceAtual + 1));
 
-        // Fecha ao clicar no fundo escuro (fora da imagem)
+        // Fechar no X ou clicando fora
+        btnFechar.addEventListener('click', () => lightbox.classList.remove('ativo'));
         lightbox.addEventListener('click', (e) => {
             if (e.target === lightbox) {
                 lightbox.classList.remove('ativo');
             }
         });
 
-        // Fecha ao pressionar a tecla Esc
+        // Navegação pelo teclado (apenas quando o lightbox estiver aberto)
         document.addEventListener('keydown', (e) => {
+            if (!lightbox.classList.contains('ativo')) return;
+
             if (e.key === 'Escape') {
                 lightbox.classList.remove('ativo');
+            } else if (e.key === 'ArrowRight') {
+                mostrarImagem(indiceAtual + 1);
+            } else if (e.key === 'ArrowLeft') {
+                mostrarImagem(indiceAtual - 1);
             }
         });
     </script>
